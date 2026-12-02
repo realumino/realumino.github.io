@@ -1,22 +1,7 @@
 # i18n placeholder — add languages here when needed
-zh:
-  site_title: Lumino
-  site_subtitle: 随想与笔记
-  nav_home: 首页
-  nav_tags: 标签
-  nav_archive: 归档
-  nav_about: 关于
-  posted_on: 发布于
-  tags_label: 标签
-  back_home: ← 返回首页
-  no_posts: 暂无文章
-  all_tags: 所有标签
-  posts_tagged: "#%{tag} 的文章"
-  footer_text: "© %{year} Lumino · Powered by Jekyll & GitHub Pages"
-
 en:
-  site_title: Lumino
-  site_subtitle: Thoughts & Notes
+  site_title: Lumino’s Corner
+  site_subtitle: Notes and experiments
   nav_home: Home
   nav_tags: Tags
   nav_archive: Archive

@@ -2,6 +2,7 @@
 layout: post
 title: "碎碎念功能上线了 🎉"
 date: 2026-07-13 12:00:00 +0800
+lang: zh
 microblog: true
 ---
 

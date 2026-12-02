@@ -2,12 +2,10 @@
 layout: default
 ---
 
-<p class="crumbs" data-od-id="crumbs"><a href="{{ site.url }}/">../</a></p>
-
 <article data-od-id="article">
   <h1>{{ page.title }}</h1>
   <p class="meta">{{ page.date | date: '%Y-%m-%d' }}
-    <span class="tags">{% for tag in page.tags %}<a class="tag" href="#">#{{ tag | slugify }}</a>{% endfor %}</span>
+    <span class="tags">{% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>{% endfor %}</span>
   </p>
 
   <div class="body">

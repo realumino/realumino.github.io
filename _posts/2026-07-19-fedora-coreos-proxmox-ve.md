@@ -66,7 +66,7 @@ qm set ${VM_ID} --ciupgrade 0
 
 其他的可以随便选，因为"All Function"也只有一个Function，而这个GPU并不用来展示开机界面，因此“ROM-bar”可以不选。
 
-![添加PCI设备](<../images/Screenshot 2026-07-18 222145.png>)
+![添加 PCI 设备](/images/proxmox-pci-device.png)
 
 我是在i440x机器下运行的，并且没有任何问题，[网络上一般建议换成q35](https://gist.github.com/patrix87/5cf66223549f7291351e83b5e09fbaae?permalink_comment_id=6188569)但是我发现换成q35后就没法启动了，具体的可以自己动尝试。
 

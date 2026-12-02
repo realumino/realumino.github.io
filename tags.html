@@ -1,7 +1,8 @@
 ---
 layout: default
-title: 标签
+title: Tags
 permalink: /tags/
+body_class: tags-page
 ---
 
 {% assign all_tags = "" | split: "" %}
@@ -12,30 +13,33 @@ permalink: /tags/
 {% endfor %}
 {% assign unique_tags = all_tags | uniq | sort %}
 
+<h1 class="page-title">Tags</h1>
+<p class="status">{{ unique_tags.size }} tags · {{ site.posts.size }} entries</p>
+
 {% if unique_tags.size > 0 %}
 <div class="tag-cloud">
   {% for tag in unique_tags %}
-  <a class="tag" href="#{{ tag | slugify }}">{{ tag }}</a>
+  <a class="tag" href="#{{ tag | slugify }}">#{{ tag }}</a>
   {% endfor %}
 </div>
 
 {% for tag in unique_tags %}
-<div class="tag-group" id="{{ tag | slugify }}">
-  <h3>#{{ tag }}</h3>
+<section class="tag-group" id="{{ tag | slugify }}">
+  <h2>#{{ tag }}</h2>
   <ul>
     {% for post in site.posts %}
       {% if post.tags contains tag %}
       <li>
-        <span class="date">{{ post.date | date: '%Y-%-m-%-d' }}</span>
+        <span class="date">{{ post.date | date: '%Y-%m-%d' }}</span>
         <a href="{{ post.url }}">{{ post.title }}</a>
       </li>
       {% endif %}
     {% endfor %}
   </ul>
-</div>
+</section>
 {% endfor %}
 {% else %}
 <div class="empty-state">
-  <p>暂无标签。</p>
+  <p>No tags yet.</p>
 </div>
 {% endif %}
