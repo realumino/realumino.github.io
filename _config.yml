@@ -1,5 +1,5 @@
 title: Lumino’s Corner
-description: Notes on self-hosting, infrastructure and AI tooling — Fedora CoreOS, Proxmox, Tailscale, NAS.
+description: A small corner. Everything written down.
 url: https://realumino.github.io
 baseurl: ""
 permalink: /:year/:month/:title/
