@@ -1,6 +1,6 @@
-title: Lumino
+title: Lumino’s Corner
 tagline: 随想与笔记
-description: 个人博客
+description: Notes on self-hosting, infrastructure and AI tooling — Fedora CoreOS, Proxmox, Tailscale, NAS.
 url: https://blog.realumino.org
 baseurl: ""
 permalink: /:year/:month/:title/
@@ -24,3 +24,4 @@ exclude:
   - node_modules
   - vendor
   - README.md
+  - prototypes
