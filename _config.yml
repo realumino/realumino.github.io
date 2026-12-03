@@ -4,6 +4,16 @@ url: https://realumino.github.io
 baseurl: ""
 permalink: /:year/:month/:title/
 
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+feed:
+  posts_limit: 20
+  excerpt_only: true
+  author: Lumino
+
 markdown: kramdown
 kramdown:
   input: GFM
