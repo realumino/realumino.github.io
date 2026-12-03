@@ -3,9 +3,9 @@ description: A small corner. Everything written down.
 url: https://realumino.github.io
 baseurl: ""
 author: Lumino
+lang: en-US
+timezone: UTC
 permalink: /:year/:month/:title/
-
-locale: en_US
 
 plugins:
   - jekyll-feed
@@ -15,6 +15,7 @@ plugins:
 feed:
   posts_limit: 20
   excerpt_only: true
+  icon: /images/icon.png
 
 markdown: kramdown
 kramdown:
@@ -27,7 +28,12 @@ defaults:
       type: "posts"
     values:
       layout: post
-      lang: en
+      lang: en-US
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      lang: en-US
 
 exclude:
   - Gemfile
