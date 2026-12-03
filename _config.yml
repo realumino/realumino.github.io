@@ -1,10 +1,20 @@
 title: Lumino’s Corner
-description: A small corner. Everything written down.
+description: A small corner for notes on AI in everyday life, long-term investing, and everything else I'm thinking about.
 url: https://realumino.github.io
 baseurl: ""
-author: Lumino
+author:
+  name: Lumino
+  twitter: realumino
+  url: https://x.com/realumino
 lang: en-US
 timezone: UTC
+logo: /images/logo.png
+social:
+  name: Lumino
+  links:
+    - https://x.com/realumino
+twitter:
+  username: realumino
 permalink: /:year/:month/:title/
 
 plugins:
@@ -15,7 +25,7 @@ plugins:
 feed:
   posts_limit: 20
   excerpt_only: true
-  icon: /images/icon.png
+  icon: /images/logo.png
 
 markdown: kramdown
 kramdown:

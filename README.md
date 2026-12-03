@@ -14,7 +14,7 @@ This file is repository documentation. It is listed in `_config.yml` under `excl
 | `_layouts/post.html` | Article layout. |
 | `index.html` | Home page; loops over `site.posts`. |
 | `tags.html` | Tag index at `/tags/`. |
-| `images/` | Post images and the site icon. |
+| `images/` | Post images, the favicon and the site logo. |
 | `prototypes/` | Local design references, excluded from the build. |
 | `README.md` | This file, excluded from the build. |
 
@@ -259,24 +259,27 @@ The block below shows the current values plus every option that is meaningful fo
 # Site identity
 # ============================================================================
 title: "Lumino’s Corner"
-description: "A small corner. Everything written down."
+description: "A small corner for notes on AI in everyday life, long-term investing, and everything else I'm thinking about."
 url: "https://realumino.github.io"        # Must match the deployed origin.
 baseurl: ""                                # Must stay empty for a project site at the root.
-author: Lumino                             # String or {name, email, uri}; read by feed and SEO.
+author:                                    # String or object; read by feed and SEO.
+  name: Lumino
+  twitter: realumino                       # Written to twitter:creator.
+  url: https://x.com/realumino             # Written to JSON-LD author.url.
 lang: en-US                                # Site default, feed root xml:lang, SEO fallback.
 timezone: UTC                              # Build timezone; keep UTC for reproducible dates.
 
 # Optional SEO identity
 # tagline: "Notes, journals, and thoughts"
 # locale: en_US                            # SEO-only; overrides per-post lang, so leave unset.
-# logo: /images/icon.png                   # JSON-LD publisher logo.
-# social:
-#   name: Lumino
-#   links:
-#     - https://github.com/realumino
-# twitter:
-#   username: yourhandle                   # Handle only, without @.
-#   card: summary
+logo: /images/logo.png                     # JSON-LD publisher logo.
+social:
+  name: Lumino
+  links:
+    - https://x.com/realumino
+twitter:
+  username: realumino                      # Handle only, without @.
+  # card: summary
 # facebook:
 #   app_id: 1234
 #   publisher: 1234
@@ -322,7 +325,7 @@ plugins:
 feed:
   posts_limit: 20                          # Default is 10.
   excerpt_only: true                       # Default is false, which includes full content.
-  icon: /images/icon.png                   # Feed icon.
+  icon: /images/logo.png                   # Feed icon.
 # path: /feed.xml                          # Default; changing it breaks the masthead RSS button.
 # logo: /images/logo.png
 # categories: [Tooling]                    # Extra feeds at /feed/<category>.xml.
@@ -437,7 +440,7 @@ The `rdiscount` and `redcarpet` sections only apply if the Markdown engine is ch
 - `jekyll-feed` generates `/feed.xml` in Atom format. The masthead RSS button in `_layouts/default.html` links to `/feed.xml`; if `feed.path` changes, update the button.
 - `jekyll-sitemap` generates `/sitemap.xml`. It also generates a minimal `/robots.txt` only when the repository does not already contain one.
 - `jekyll-seo-tag` writes canonical, Open Graph, Twitter Card and JSON-LD tags into the `<head>`. The layout calls it with `{% seo title=false %}` so the existing `<title>` format is preserved.
-- The head also includes `{% feed_meta %}` for Atom autodiscovery and links to `images/icon.png` for the favicon and Apple Touch icon.
+- The head also includes `{% feed_meta %}` for Atom autodiscovery, links to `images/icon.png` for the favicon and `images/logo.png` for the Apple Touch icon.
 - Plugin versions are pinned by GitHub Pages; there is no Gemfile to maintain.
 
 ## Build and deploy
