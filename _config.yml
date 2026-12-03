@@ -14,6 +14,16 @@ social:
   name: Lumino
   links:
     - https://x.com/realumino
+footer_links:
+  - icon: mail
+    url: mailto:bleak.bloc.6q@icloud.com
+    label: bleak.bloc.6q@icloud.com
+  - icon: x
+    url: https://x.com/realumino
+    label: X (Twitter) profile
+  - icon: github
+    url: https://github.com/realumino
+    label: GitHub profile
 twitter:
   username: realumino
 permalink: /:year/:month/:title/
