@@ -2,7 +2,10 @@ title: Lumino’s Corner
 description: A small corner. Everything written down.
 url: https://realumino.github.io
 baseurl: ""
+author: Lumino
 permalink: /:year/:month/:title/
+
+locale: en_US
 
 plugins:
   - jekyll-feed
@@ -12,7 +15,6 @@ plugins:
 feed:
   posts_limit: 20
   excerpt_only: true
-  author: Lumino
 
 markdown: kramdown
 kramdown:
