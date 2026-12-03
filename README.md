@@ -141,6 +141,7 @@ Precedence: `_config.yml` defaults are applied first, then the file’s front ma
 | Key | Applies to | Meaning |
 | --- | --- | --- |
 | `description` | Pages and posts | Summary for meta description, Open Graph and Twitter. Takes priority over `excerpt`. |
+| `title_category` | Pages and posts | Optional segment between page and site titles; also appears in `og:title` and JSON-LD `headline`. |
 | `image` | Pages and posts | Social card image. A string path such as `/images/cover.png`, or an object with `path`, `width`, `height`, `alt`, `facebook` and `twitter`. |
 | `author` | Pages and posts | Author name or `{name, twitter}`. Falls back to the site author. |
 | `authors` | Posts | Array of authors; the first entry is used by feed and SEO. |
@@ -260,6 +261,7 @@ The block below shows the current values plus every option that is meaningful fo
 # ============================================================================
 title: "Lumino’s Corner"
 description: "A small corner for notes on AI in everyday life, long-term investing, and everything else I'm thinking about."
+tagline: "Notes on AI, long-term investing, and everything else"  # Homepage <title> suffix.
 url: "https://realumino.github.io"        # Must match the deployed origin.
 baseurl: ""                                # Must stay empty for a project site at the root.
 author:                                    # String or object; read by feed and SEO.
@@ -270,7 +272,6 @@ lang: en-US                                # Site default, feed root xml:lang, S
 timezone: UTC                              # Build timezone; keep UTC for reproducible dates.
 
 # Optional SEO identity
-# tagline: "Notes, journals, and thoughts"
 # locale: en_US                            # SEO-only; overrides per-post lang, so leave unset.
 logo: /images/logo.png                     # JSON-LD publisher logo.
 social:
@@ -439,7 +440,7 @@ The `rdiscount` and `redcarpet` sections only apply if the Markdown engine is ch
 
 - `jekyll-feed` generates `/feed.xml` in Atom format. The masthead RSS button in `_layouts/default.html` links to `/feed.xml`; if `feed.path` changes, update the button.
 - `jekyll-sitemap` generates `/sitemap.xml`. It also generates a minimal `/robots.txt` only when the repository does not already contain one.
-- `jekyll-seo-tag` writes canonical, Open Graph, Twitter Card and JSON-LD tags into the `<head>`. The layout calls it with `{% seo title=false %}` so the existing `<title>` format is preserved.
+- `jekyll-seo-tag` owns the `<title>` and writes canonical, Open Graph, Twitter Card and JSON-LD tags into the `<head>`. Titles use the fixed ` | ` separator; the homepage uses `site.title | site.tagline`.
 - The head also includes `{% feed_meta %}` for Atom autodiscovery, links to `images/icon.png` for the favicon and `images/logo.png` for the Apple Touch icon.
 - Plugin versions are pinned by GitHub Pages; there is no Gemfile to maintain.
 
