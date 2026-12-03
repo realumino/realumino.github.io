@@ -2,10 +2,9 @@
 layout: default
 ---
 
+  <div class="prompt" aria-hidden="true"><span class="ps1">$</span><span class="typed"></span><span class="cursor"></span></div>
   <p class="status">{{ site.posts.size }} entries · updated {{ site.posts.first.date | date: '%Y-%m-%d' }}</p>
 
   <ul class="index">
 {% for post in site.posts %}    <li class="row" style="--i:{{ forloop.index0 }}"><h2><a href="{{ post.url }}"><span class="title">{{ post.title }}</span></a></h2><span class="tags">{% for tag in post.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>{% endfor %}</span><span class="date">{{ post.date | date: '%Y-%m-%d' }}</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></li>
 {% endfor %}  </ul>
-
-  <div class="prompt" aria-hidden="true"><span class="ps1">$</span><span class="typed"></span><span class="cursor"></span></div>

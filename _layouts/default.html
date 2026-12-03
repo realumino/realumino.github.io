@@ -62,7 +62,7 @@
     --accent: #0e6a99;        /* deep sky blue: paper counterpart of #72cffe */
     --title: #356b1c;         /* deep leaf green: paper counterpart of #d5fe80 */
     --ink-on-accent: #f8f4e9;
-    --rss: #c25e00;           /* RSS orange: readable on paper */
+    --rss: #fe6500;           /* RSS orange from the reference icon */
 {% if page.layout == 'post' %}
     --code-bg: #eee8d5;
     --syn-com: #6b665b;
@@ -97,7 +97,7 @@
     --title: #d5fe80;         /* pixel display title on dark bg */
     --divider: rgba(255, 255, 255, .13);
     --ink-on-accent: #0e0e11;
-    --rss: #ee802f;           /* RSS orange on dark */
+    --rss: #fe6500;           /* RSS orange from the reference icon */
 {% if page.layout == 'post' %}
     --code-bg: #141a26;
     --syn-com: #a3a7b7;
@@ -121,7 +121,7 @@
       --title: #d5fe80;
       --divider: rgba(255, 255, 255, .13);
       --ink-on-accent: #0e0e11;
-      --rss: #ee802f;
+      --rss: #fe6500;
 {% if page.layout == 'post' %}
       --code-bg: #141a26;
       --syn-com: #a3a7b7;
@@ -177,7 +177,7 @@
     outline-offset: 3px;
   }
 
-  /* Header controls — round icon buttons; both invert on hover */
+  /* Header controls — square icon buttons; both invert on hover */
   .controls {
     display: flex;
     align-items: center;
@@ -195,7 +195,7 @@
     flex-shrink: 0;
     width: 2rem;
     height: 2rem;
-    border-radius: 50%;
+    border-radius: 0;
     color: var(--fg);
     cursor: pointer;
     transition: color var(--dur), border-color var(--dur), background-color var(--dur);
@@ -736,10 +736,12 @@
 
   /* ── Terminal cursor ────────────────────────────────────── */
   .prompt {
-    margin-top: 2.5rem;
-    min-height: 1.5em;
+    margin-top: 1.5rem;
+    height: 3em;              /* reserve two lines so typing never shifts the index */
+    overflow: hidden;
     font-family: 'Google Sans Code', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
     font-size: 13px;
+    line-height: 1.5;
     white-space: normal;
   }
   .ps1 {
@@ -791,7 +793,7 @@
   <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
   <div class="controls">
     <a class="icon-button feed-link" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="19" r="1.75" fill="currentColor" stroke="none"/><path d="M5 12.5a6.5 6.5 0 0 1 6.5 6.5"/><path d="M5 5.5a13.5 13.5 0 0 1 13.5 13.5"/></svg>
+      <svg viewBox="0 0 8 8" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="2" cy="6" r="1"/><path d="M1 4a3 3 0 0 1 3 3h1a4 4 0 0 0-4-4z"/><path d="M1 2a5 5 0 0 1 5 5h1a6 6 0 0 0-6-6z"/></svg>
     </a>
     <button type="button" id="theme-toggle" class="icon-button theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
       <svg class="ic-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -828,6 +830,32 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('lumino-theme', next); } catch (e) {}
     sync();
+  });
+})();
+</script>
+<script>
+/* ── Soften title reflow while the arrow squeezes a row ───── */
+(function () {
+  if (!('ResizeObserver' in window) || !('animate' in Element.prototype)) return;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var duration = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur')) || 150;
+  document.querySelectorAll('.row h2').forEach(function (h2) {
+    var height = h2.offsetHeight;
+    var animation;
+    new ResizeObserver(function () {
+      var next = h2.offsetHeight;
+      if (next === height) return;
+      height = next;
+      if (motion.matches) return;
+      if (animation) animation.cancel();
+      animation = h2.animate([
+        { opacity: .55, transform: 'translateY(3px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], {
+        duration: duration,
+        easing: 'cubic-bezier(.2, 0, 0, 1)'
+      });
+    }).observe(h2);
   });
 })();
 </script>
