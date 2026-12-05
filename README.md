@@ -266,8 +266,8 @@ url: "https://realumino.github.io"        # Must match the deployed origin.
 baseurl: ""                                # Must stay empty for a project site at the root.
 author:                                    # String or object; read by feed and SEO.
   name: Lumino
-  twitter: realumino                       # Written to twitter:creator.
-  url: https://x.com/realumino             # Written to JSON-LD author.url.
+  twitter: lumen4a                         # Written to twitter:creator.
+  url: https://x.com/lumen4a               # Written to JSON-LD author.url.
 lang: en-US                                # Site default, feed root xml:lang, SEO fallback.
 timezone: UTC                              # Build timezone; keep UTC for reproducible dates.
 
@@ -277,9 +277,9 @@ logo: /images/logo.png                     # JSON-LD publisher logo.
 social:
   name: Lumino
   links:
-    - https://x.com/realumino
+    - https://x.com/lumen4a
 twitter:
-  username: realumino                      # Handle only, without @.
+  username: lumen4a                        # Handle only, without @.
   # card: summary
 # facebook:
 #   app_id: 1234
