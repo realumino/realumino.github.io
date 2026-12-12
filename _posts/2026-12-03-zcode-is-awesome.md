@@ -13,7 +13,7 @@ The reason I downloaded it is not clear, I just want to try something new. But t
 
 This Chinese harness is really not same as those competitors. At least it leaves a room for user to connect third-party freely, no need to build complicated tricks, it even supports OpenCode Go's header. (Well, OpenCode Go states that they recognize ZCode's header, not ZCode actively support.)
 
-I have to mention another Chinese harness, Trae or TRAE, literaly meaning "The Real AI Engineer", I liked the Design feature of it. But the whole program itself is too buggy. It's common that stuck in the midway, and cannot handle errors to continue from where it stuck and crashed.
+I have to mention another Chinese harness, Trae or TRAE, literaly meaning "The Real AI Engineer", I liked the Design feature of it. But the whole program itself is too buggy. It's common that stuck in the midway, and cannot handle errors to continue from where it stuck and crashed. <a id="d57750"></a>
 
 And it has some strange "features". You can only open the Design Canva from "files changed" at the end of a turn. Even though the `.design` file is on your disk, you cannot open it, you get an error asking you to open it from the conversation session.
 
